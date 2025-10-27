@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxury Style LP</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--背景:#000;--文字:#fefefe;--薄:#aaa;--金:#d4af37;--枠:#222;--面:#0a0a0a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Serif JP",serif;line-height:1.8;background:var(--背景);color:var(--文字);letter-spacing:.03em;overflow-x:hidden}
+  .幅{max-width:960px;margin:auto;padding:24px}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid var(--金);padding-bottom:8px;opacity:0;transform:translateY(-20px);animation:fadeIn 1s ease forwards .2s}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+  @media (min-width:700px){nav{justify-content:flex-end;width:auto}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:160px;padding:10px 18px;border:1px solid var(--金);border-radius:12px;color:var(--金);text-decoration:none;font-weight:700;background:linear-gradient(145deg,#121212,#000);box-shadow:inset 0 0 6px rgba(212,175,55,.55);transition:all .3s ease;cursor:pointer}
+  .btn:hover{background:linear-gradient(145deg,#1c1c1c,#000);border-color:#f1d36a;color:#ffe9a3;transform:translateY(-1px) scale(1.03);box-shadow:0 0 16px rgba(212,175,55,.75),inset 0 0 10px rgba(212,175,55,.75);text-shadow:0 0 6px rgba(212,175,55,.6)}
+  .ロゴ img{height:90px}
+
+  .hero{position:relative;display:grid;gap:16px;place-items:center;text-align:center;padding:72px 16px;border-bottom:1px solid var(--枠);background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,.65)),url("assets/img/gold_texture.jpg") center/cover no-repeat}
+  h1,h2{color:var(--金);letter-spacing:.05em;margin:0;text-align:center}
+  p.薄{color:var(--薄);margin:0;text-align:center}
+
+  .面{background:var(--面);border:1px solid var(--枠);border-radius:14px;padding:16px;opacity:0;transform:translateY(40px);transition:all .8s ease}
+  .並べ{display:grid;gap:12px}
+  @media (min-width:800px){.並べ{grid-template-columns:1fr 1fr}}
+  input{padding:12px;border-radius:10px;border:1px solid var(--金);background:#111;color:var(--文字);width:100%;max-width:320px}
+  footer{text-align:center;color:var(--薄);margin-top:32px;font-size:14px;border-top:1px solid var(--金);padding-top:8px;opacity:0;animation:fadeIn 1s ease forwards 1.5s}
+  @keyframes fadeIn{to{opacity:1;transform:none}}
+  .show{opacity:1 !important;transform:none !important}
+
+  /* タイトルのふわっと表示 */
+  .fade-text{opacity:0;transform:translateY(20px);animation:fadeUp 2.5s ease-out forwards;color:var(--金)}
+  @keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+  .hero h1.fade-text{color:var(--金) !important}
+
+  /* ===== モーダル（料金ポップアップ） ===== */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.6);
+    display:none;align-items:center;justify-content:center;
+    backdrop-filter:saturate(120%) blur(2px); z-index:50;
+  }
+  .modal-overlay.開く{display:flex;animation:fadeIn .2s ease forwards}
+  .modal{
+    width:min(920px,92vw); max-height:85vh; overflow:auto;
+    background:#0c0c0c; border:1px solid var(--金); border-radius:16px; padding:18px;
+    box-shadow:0 0 28px rgba(212,175,55,.3), inset 0 0 8px rgba(212,175,55,.25);
+    transform:translateY(10px); opacity:0; animation:fadeIn .25s ease forwards .05s;
+  }
+  .modal header{display:flex;justify-content:space-between;align-items:center;border:0;padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #333}
+  .close{background:none;border:1px solid var(--金);border-radius:10px;color:var(--金);padding:6px 10px;cursor:pointer}
+  .価格表{display:grid;gap:12px;margin-top:12px}
+  @media (min-width:900px){.価格表{grid-template-columns:1fr 1fr 1fr}}
+  .プラン{background:#0e0e0e;border:1px solid #333;border-radius:14px;padding:18px}
+  .値段{font-size:28px;font-weight:700;color:var(--金)}
+  .注{color:var(--薄);font-size:12px}
+  .noscroll{overflow:hidden}
+</style>
+
+<body>
+  <div class="幅">
+    <header>
+      <div class="ロゴ">
+        <img src="assets/img/RejoiceSense_logo.png" alt="RejoiceSense">
+      </div>
+      <nav>
+        <a class="btn" href="#特徴">★ 特徴</a>
+        <a class="btn" href="#体験">▶ 体験</a>
+        <button class="btn" id="btn料金">￥ 料金</button>
+        <a class="btn" href="#問合せ">✉ 問合せ</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top" style="opacity:0;transform:translateY(30px);animation:fadeIn 1s ease forwards .6s;">
+      <h1 class="fade-text">生成を形成</h1>
+      <p class="薄">一枚で伝わる、上質な紹介ページ。</p>
+      <a class="btn" href="#体験">✨ 体験する</a>
+    </section>
+
+    <section id="特徴" class="並べ">
+      <div class="面"><strong>重厚</strong><br><span class="薄">黒を基調に金で引き締め</span></div>
+      <div class="面"><strong>高級</strong><br><span class="薄">光沢と陰影を両立</span></div>
+      <div class="面"><strong>上品</strong><br><span class="薄">派手すぎず優美</span></div>
+      <div class="面"><strong>印象的</strong><br><span class="薄">記憶に残るコントラスト</span></div>
+    </section>
+
+    <!-- ===== モーダル本体（最初は非表示） ===== -->
+    <div class="modal-overlay" id="priceModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+        <header>
+          <h2 id="priceTitle" style="margin:0">料金</h2>
+          <button class="close" id="closePrice" aria-label="閉じる">×</button>
+        </header>
+        <div class="価格表">
+          <div class="プラン">
+            <h3>ライト</h3>
+            <div class="値段">¥29,800</div>
+            <p class="薄">1ページ / テンプレ調整</p>
+            <a class="btn" href="#問合せ">この内容で相談</a>
+          </div>
+          <div class="プラン" style="border-color:var(--金);box-shadow:0 0 14px rgba(212,175,55,.25) inset">
+            <h3>スタンダード</h3>
+            <div class="値段">¥79,800</div>
+            <p class="薄">3セクション追加 / 画像最適化</p>
+            <a class="btn" href="#問合せ">この内容で相談</a>
+          </div>
+          <div class="プラン">
+            <h3>プレミアム</h3>
+            <div class="値段">¥149,800</div>
+            <p class="薄">完全カスタム / アニメ強化</p>
+            <a class="btn" href="#問合せ">この内容で相談</a>
+          </div>
+        </div>
+        <p class="注">※ 価格はサンプル。自由に書き換えてOK。</p>
+      </div>
+    </div>
+    <!-- ===== /モーダル本体 ===== -->
+
+    <section id="体験" class="面" style="margin-top:16px;text-align:center">
+      <h2>体験（送信の練習）</h2>
+      <form id="tryForm">
+        <label>メール <input required type="email" placeholder="you@example.com"></label>
+        <button class="btn" style="margin-left:8px">📤 送信</button>
+      </form>
+      <p class="薄">※ 本当の送信はまだ設定していません。</p>
+    </section>
+
+    <section id="問合せ" class="面" style="margin-top:16px;text-align:center">
+      <h2>お問い合わせ</h2>
+      <form id="contactForm">
+        <label>お名前 <input required type="text" placeholder="山田 太郎"></label><br><br>
+        <label>メール <input required type="email" placeholder="you@example.com"></label><br><br>
+        <label>内容 <input required type="text" placeholder="質問など"></label><br><br>
+        <button class="btn">📨 送信</button>
+      </form>
+      <p class="薄">※ ここも送信風の確認だけ。</p>
+    </section>
+
+    <footer>© RejoiceSense</footer>
+  </div>
+
+  <script>
+    // セクションのふわっと表示
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.2});
+    document.querySelectorAll('.面').forEach(el=>io.observe(el));
+
+    // 送信（練習）
+    const hook=(f,t)=>f.addEventListener("submit",e=>{
+      e.preventDefault();
+      const d=new FormData(f);
+      const s=[...d.entries()].map(([k,v])=>`${k}: ${v}`).join("\\n");
+      if(confirm(`[${t}] この内容で送りますか？\\n\\n${s}`)){ alert("送信しました！（練習）"); f.reset(); }
+    });
+    hook(document.getElementById("tryForm"),"体験");
+    hook(document.getElementById("contactForm"),"問合せ");
+
+    // ===== 料金モーダル開閉 =====
+    const openBtn = document.getElementById('btn料金');
+    const modal   = document.getElementById('priceModal');
+    const closeBtn= document.getElementById('closePrice');
+
+    const openModal = ()=>{
+      modal.classList.add('開く');
+      document.body.classList.add('noscroll');
+      // 初回フォーカス
+      closeBtn.focus({preventScroll:true});
+    };
+    const closeModal = ()=>{
+      modal.classList.remove('開く');
+      document.body.classList.remove('noscroll');
+      openBtn.focus({preventScroll:true});
+    };
+
+    openBtn.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); }); // 背景クリックで閉じる
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape' && modal.classList.contains('開く')) closeModal(); });
+  </script>
+</body>
+</html>
